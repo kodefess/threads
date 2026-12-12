@@ -31,7 +31,7 @@ export function ThreadsLogo() {
                 className="absolute top-1/2 left-1/2 h-[1px] w-16 origin-left"
                 style={{
                   rotate: `${i * 15}deg`,
-                  background: `linear-gradient(90deg, oklch(0.985 0 0 / 0.2) 0%, transparent 100%)`,
+                  background: `linear-gradient(90deg, color-mix(in oklch, var(--foreground) 20%, transparent) 0%, transparent 100%)`,
                 }}
                 initial={{ scaleX: 0, opacity: 0 }}
                 animate={{ scaleX: 1, opacity: 1 }}
@@ -42,7 +42,7 @@ export function ThreadsLogo() {
         </motion.div>
 
         {/* Ambient glow */}
-        <div className="absolute -inset-4 bg-white/5 rounded-3xl blur-2xl" />
+        <div className="absolute -inset-4 bg-foreground/5 rounded-3xl blur-2xl" />
 
         {/* Main logo container with 3D glass effect */}
         <motion.div
@@ -119,7 +119,7 @@ export function ThreadsLogo() {
         </motion.div>
 
         {/* Bottom reflection/shadow */}
-        <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-16 h-4 bg-white/5 rounded-full blur-md" />
+        <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-16 h-4 bg-foreground/5 rounded-full blur-md" />
       </div>
     </motion.div>
   );
