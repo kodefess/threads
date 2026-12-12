@@ -3,7 +3,7 @@
 import type React from "react"
 
 import { motion, useInView, type Variant, type Transition, type UseInViewOptions } from "motion/react"
-import { useRef, type ReactNode } from "react"
+import { useMemo, useRef, type ReactNode } from "react"
 
 type InViewProps = {
   children: ReactNode
@@ -32,7 +32,8 @@ export function InView({
 }: InViewProps) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once, ...viewOptions })
-  const MotionComponent = motion.create(as)
+  // Stable component type, otherwise every parent re-render remounts and re-animates.
+  const MotionComponent = useMemo(() => motion.create(as), [as])
 
   return (
     <MotionComponent

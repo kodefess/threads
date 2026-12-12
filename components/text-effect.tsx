@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils"
 import { AnimatePresence, motion, type Variants, type Transition } from "motion/react"
-import React, { type CSSProperties } from "react"
+import React, { useMemo, type CSSProperties } from "react"
 
 type PresetType = "blur" | "shake" | "scale" | "fade" | "slide"
 
@@ -162,7 +162,12 @@ export function TextEffect({
   speedReveal = 1,
   speedSegment = 1,
 }: TextEffectProps) {
-  const MotionTag = motion.create(as as keyof React.JSX.IntrinsicElements) as typeof motion.div
+  // Must be stable across renders: a new component type every render remounts the
+  // element and replays the whole animation on any parent state change.
+  const MotionTag = useMemo(
+    () => motion.create(as as keyof React.JSX.IntrinsicElements) as typeof motion.div,
+    [as],
+  )
   const selectedVariants = preset
     ? presetVariants[preset]
     : { container: defaultContainerVariants, item: defaultItemVariants }
